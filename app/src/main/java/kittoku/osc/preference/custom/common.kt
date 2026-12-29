@@ -22,6 +22,7 @@ internal interface OscPreference {
 internal fun <T> T.initialize() where T : Preference, T : OscPreference {
     title = preferenceTitle
     isSingleLineTitle = false
+    isIconSpaceReserved = false
 
     parentKey?.also { dependency = it.name }
 

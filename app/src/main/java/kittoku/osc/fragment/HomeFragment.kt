@@ -48,6 +48,10 @@ class HomeFragment : PreferenceFragmentCompat() {
 
     private fun attachConnectorListener() {
         findPreference<HomeConnectorPreference>(OscPrefKey.HOME_CONNECTOR.name)!!.also {
+            // The persisted flag may be left over from a killed process, while the tunnel is
+            // long gone, so the switch is synced with the real state of the service.
+            it.updateView()
+
             it.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newState ->
                 if (newState == true) {
                     checkPreferences(preferenceManager.sharedPreferences!!)?.also { message ->

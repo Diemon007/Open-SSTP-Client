@@ -65,5 +65,35 @@
                 android:name="android.service.quicksettings.ACTIVE_TILE"
                 android:value="true" />
         </service>
+
+        <receiver
+            android:name=".widget.SstpWidgetSmallProvider"
+            android:exported="true"
+            android:label="@string/widget_name_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="kittoku.osc.WIDGET_TOGGLE" />
+                <action android:name="kittoku.osc.WIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_vpn_small_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.SstpWidgetLargeProvider"
+            android:exported="true"
+            android:label="@string/widget_name_large">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="kittoku.osc.WIDGET_TOGGLE" />
+                <action android:name="kittoku.osc.WIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_vpn_large_info" />
+        </receiver>
     </application>
 </manifest>

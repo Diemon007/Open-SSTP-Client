@@ -1,3 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Open SSTP Client</string>
+    <string name="widget_name">SSTP VPN</string>
+    <string name="widget_name_small">SSTP VPN 1×1</string>
+    <string name="widget_name_large">SSTP VPN 2×2</string>
+    <string name="widget_power_label">VPN</string>
+    <string name="state_connected">CONNECTED</string>
+    <string name="state_disconnected">DISCONNECTED</string>
+    <string name="state_connecting">CONNECTING…</string>
+    <string name="state_disconnecting">DISCONNECTING…</string>
+    <string name="tile_label">SSTP VPN</string>
+    <string name="tile_label_connecting">Connecting…</string>
+    <string name="tile_label_disconnecting">Disconnecting…</string>
+    <string name="tile_label_setup">Set up VPN</string>
+    <string name="tile_content_connecting">SSTP VPN: connecting</string>
+    <string name="tile_content_disconnecting">SSTP VPN: disconnecting</string>
+
+    <!-- Categories -->
+    <string name="category_ssl">SSL Layer</string>
+    <string name="category_proxy">HTTP Proxy</string>
+    <string name="category_ppp">PPP Layer</string>
+    <string name="category_ppp_auth">PPP Authentication Protocol</string>
+    <string name="category_ppp_network">PPP Network Protocol</string>
+    <string name="category_dns">DNS Server</string>
+    <string name="category_routing">Routing</string>
+    <string name="category_reconnection">Reconnection</string>
+    <string name="category_log">Log</string>
+
+    <!-- Menu -->
+    <string name="menu_profiles">Profiles</string>
+    <string name="menu_save_profile">Save Profile</string>
+    <string name="menu_import_profile">Import Profile</string>
+    <string name="menu_export_profile">Export Profile</string>
+    <string name="menu_reload_defaults">Reload Default Settings</string>
+
+    <!-- Tabs -->
+    <string name="tab_home">HOME</string>
+    <string name="tab_setting">SETTING</string>
 </resources>

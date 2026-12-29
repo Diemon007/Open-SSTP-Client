@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- One container keeps the ring and the circle concentric without negative margins:
+         the ring fills it, the circle is centred inside it. -->
+    <FrameLayout
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:layout_gravity="top|center_horizontal">
+
+        <ImageView
+            android:id="@+id/widget_pulse"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            tools:ignore="ContentDescription" />
+
+        <!-- Sized like a launcher icon (52dp) and placed in the upper part of the cell, so
+             the widget lines up with the app icons around it. -->
+        <FrameLayout
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_gravity="center">
+
+            <ImageView
+                android:id="@+id/widget_power"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/widget_name"
+                android:src="@drawable/widget_power_off_small" />
+
+            <TextView
+                android:id="@+id/widget_power_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/widget_power_label"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:ignore="SpUsage" />
+        </FrameLayout>
+    </FrameLayout>
+</FrameLayout>

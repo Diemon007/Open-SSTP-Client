@@ -85,6 +85,10 @@ internal class IPTerminal(private val bridge: SharedBridge) {
             outputStream = FileOutputStream(it.fileDescriptor)
         }
 
+        // The tunnel really exists only from this point on, so this is the moment the UI
+        // is allowed to report a connected VPN.
+        bridge.service.notifyConnected()
+
         bridge.controlMailbox.send(ControlMessage(Where.IP, Result.PROCEEDED))
     }
 

@@ -50,29 +50,29 @@ internal class NetworkObserver(val bridge: SharedBridge) {
         bridge.sslTerminal!!.getSession().also {
             if (!it.isValid) return
 
-            summary.add("[SSL/TLS Parameters]")
-            summary.add("PROTOCOL: ${it.protocol}")
-            summary.add("SUITE: ${it.cipherSuite}")
+            summary.add("[Параметры SSL/TLS]")
+            summary.add("ПРОТОКОЛ: ${it.protocol}")
+            summary.add("ШИФР: ${it.cipherSuite}")
         }
         summary.add("")
 
-        summary.add("[Assigned IP Address]")
+        summary.add("[Назначенные IP-адреса]")
         properties.linkAddresses.forEach {
             summary.add(it.address.hostAddress ?: "")
         }
         summary.add("")
 
-        summary.add("[DNS Server Address]")
+        summary.add("[Адреса DNS-серверов]")
         if (properties.dnsServers.isNotEmpty()) {
             properties.dnsServers.forEach {
                 summary.add(it.hostAddress ?: "")
             }
         } else {
-            summary.add("Not specified")
+            summary.add("Не указаны")
         }
         summary.add("")
 
-        summary.add("[Routing]")
+        summary.add("[Маршруты]")
         properties.routes.forEach {
             summary.add(it.toString())
         }
@@ -80,7 +80,9 @@ internal class NetworkObserver(val bridge: SharedBridge) {
 
         val doEnableAppBasedRule = getBooleanPrefValue(OscPrefKey.ROUTE_DO_ENABLE_APP_BASED_RULE, bridge.prefs)
         if (doEnableAppBasedRule) {
-            summary.add("[${getStringPrefValue(OscPrefKey.ROUTE_APP_LIST_TYPE, bridge.prefs)}]")
+            val listType = getStringPrefValue(OscPrefKey.ROUTE_APP_LIST_TYPE, bridge.prefs)
+            val translatedListType = if (listType == "Allowed Apps") "Разрешенные приложения" else "Запрещенные приложения"
+            summary.add("[$translatedListType]")
             bridge.selectedApps.forEach { summary.add(it.label) }
         }
 

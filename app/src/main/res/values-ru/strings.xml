@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Open SSTP Client</string>
+    <string name="widget_name">SSTP VPN</string>
+    <string name="widget_name_small">SSTP VPN 1×1</string>
+    <string name="widget_name_large">SSTP VPN 2×2</string>
+    <string name="widget_power_label">VPN</string>
+    <string name="state_connected">ПОДКЛЮЧЕНО</string>
+    <string name="state_disconnected">ОТКЛЮЧЕНО</string>
+    <string name="state_connecting">ПОДКЛЮЧЕНИЕ…</string>
+    <string name="state_disconnecting">ОТКЛЮЧЕНИЕ…</string>
+    <string name="tile_label">SSTP VPN</string>
+    <string name="tile_label_connecting">Подключение…</string>
+    <string name="tile_label_disconnecting">Отключение…</string>
+    <string name="tile_label_setup">Настроить VPN</string>
+    <string name="tile_content_connecting">SSTP VPN: подключение</string>
+    <string name="tile_content_disconnecting">SSTP VPN: отключение</string>
+
+    <!-- Categories -->
+    <string name="category_ssl">Уровень SSL</string>
+    <string name="category_proxy">HTTP-прокси</string>
+    <string name="category_ppp">Уровень PPP</string>
+    <string name="category_ppp_auth">Протокол аутентификации PPP</string>
+    <string name="category_ppp_network">Сетевой протокол PPP</string>
+    <string name="category_dns">DNS-сервер</string>
+    <string name="category_routing">Маршрутизация</string>
+    <string name="category_reconnection">Повторное подключение</string>
+    <string name="category_log">Журнал</string>
+
+    <!-- Menu -->
+    <string name="menu_profiles">Профили</string>
+    <string name="menu_save_profile">Сохранить профиль</string>
+    <string name="menu_import_profile">Импортировать профиль</string>
+    <string name="menu_export_profile">Экспортировать профиль</string>
+    <string name="menu_reload_defaults">Сбросить настройки</string>
+
+    <!-- Tabs -->
+    <string name="tab_home">ГЛАВНАЯ</string>
+    <string name="tab_setting">НАСТРОЙКИ</string>
+</resources>

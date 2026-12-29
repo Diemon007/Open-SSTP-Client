@@ -65,11 +65,11 @@ class MainActivity : AppCompatActivity() {
             }
 
             if (profile == null) {
-                Toast.makeText(this, "IMPORT FAILED", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "ОШИБКА ИМПОРТА", Toast.LENGTH_SHORT).show()
             } else {
                 importProfile(profile,prefs)
                 updatePreferenceView()
-                Toast.makeText(this, "PROFILE IMPORTED", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "ПРОФИЛЬ ИМПОРТИРОВАН", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -82,7 +82,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
-            Toast.makeText(this, "PROFILE EXPORTED", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "ПРОФИЛЬ ЭКСПОРТИРОВАН", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -134,8 +134,8 @@ class MainActivity : AppCompatActivity() {
 
         TabLayoutMediator(binding.tabBar, binding.pager) { tab, position ->
             tab.text = when (position) {
-                0 -> "HOME"
-                1 -> "SETTING"
+                0 -> getString(R.string.tab_home)
+                1 -> getString(R.string.tab_setting)
                 else -> throw NotImplementedError(position.toString())
             }
         }.attach()
@@ -188,12 +188,12 @@ class MainActivity : AppCompatActivity() {
         AlertDialog.Builder(this).also {
             it.setView(inflated)
             it.setMessage(sum(
-                "Enter the profile's name.\n",
-                "If blank, the hostname will be used.\n",
-                "If duplicated, the profile will be overwritten."
+                "Введите имя профиля.\n",
+                "Если оставить пустым, будет использовано имя хоста.\n",
+                "Если имя совпадет, профиль будет перезаписан."
             ))
 
-            it.setPositiveButton("SAVE") { _, _ ->
+            it.setPositiveButton("СОХРАНИТЬ") { _, _ ->
                 prefs.edit().also { editor ->
                     editor.putString(
                         PROFILE_KEY_HEADER + editText.text.ifEmpty { hostname },
@@ -202,10 +202,10 @@ class MainActivity : AppCompatActivity() {
                     editor.apply()
                 }
 
-                Toast.makeText(this, "PROFILE SAVED", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "ПРОФИЛЬ СОХРАНЕН", Toast.LENGTH_SHORT).show()
             }
 
-            it.setNegativeButton("CANCEL") { _, _ -> }
+            it.setNegativeButton("ОТМЕНА") { _, _ -> }
 
             it.show()
         }
@@ -216,14 +216,14 @@ class MainActivity : AppCompatActivity() {
 
         AlertDialog.Builder(this).also {
             it.setMessage(
-                "Password will be also exported as plain text. If you don't want that, blank Password before exporting."
+                "Пароль также будет экспортирован в виде обычного текста. Если вы не хотите этого, сотрите пароль перед экспортом."
             )
 
-            it.setPositiveButton("PROCEED") { _, _ ->
+            it.setPositiveButton("ПРОДОЛЖИТЬ") { _, _ ->
                 exportLauncher.launch(filename)
             }
 
-            it.setNegativeButton("CANCEL") { _, _ -> }
+            it.setNegativeButton("ОТМЕНА") { _, _ -> }
 
             it.show()
         }
@@ -231,17 +231,17 @@ class MainActivity : AppCompatActivity() {
 
     private fun showReloadDialog() {
         AlertDialog.Builder(this).also {
-            it.setMessage("Are you sure to reload the default settings?")
+            it.setMessage("Сбросить настройки на значения по умолчанию?")
 
-            it.setPositiveButton("YES") { _, _ ->
+            it.setPositiveButton("ДА") { _, _ ->
                 importProfile(null, prefs)
 
                 updatePreferenceView()
 
-                Toast.makeText(this, "DEFAULTS RELOADED", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "НАСТРОЙКИ СБРОШЕНЫ", Toast.LENGTH_SHORT).show()
             }
 
-            it.setNegativeButton("NO") { _, _ -> }
+            it.setNegativeButton("НЕТ") { _, _ -> }
 
             it.show()
         }

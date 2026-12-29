@@ -40,7 +40,7 @@ internal abstract class LinkPreference(context: Context, attrs: AttributeSet) : 
 }
 
 internal class LinkOscPreference(context: Context, attrs: AttributeSet) : LinkPreference(context, attrs) {
-    override val preferenceTitle = "Move to this app's project page"
+    override val preferenceTitle = "Перейти на страницу проекта приложения"
     override val preferenceSummary = "github.com/kittoku/Open-SSTP-Client"
     override val url = "https://github.com/kittoku/Open-SSTP-Client"
 }

@@ -20,29 +20,29 @@ internal abstract class ModifiedCheckBoxPreference(context: Context, attrs: Attr
 internal class SSLDoVerifyPreference(context: Context, attrs: AttributeSet) : ModifiedCheckBoxPreference(context, attrs) {
     override val oscPrefKey = OscPrefKey.SSL_DO_VERIFY
     override val parentKey: OscPrefKey? = null
-    override val preferenceTitle = "Verify Hostname"
+    override val preferenceTitle = "Проверять имя хоста"
 }
 
 internal class PPPIPv4EnabledPreference(context: Context, attrs: AttributeSet) : ModifiedCheckBoxPreference(context, attrs) {
     override val oscPrefKey = OscPrefKey.PPP_IPv4_ENABLED
     override val parentKey: OscPrefKey? = null
-    override val preferenceTitle = "Enable IPv4"
+    override val preferenceTitle = "Включить IPv4"
 }
 
 internal class PPPIPv6EnabledPreference(context: Context, attrs: AttributeSet) : ModifiedCheckBoxPreference(context, attrs) {
     override val oscPrefKey = OscPrefKey.PPP_IPv6_ENABLED
     override val parentKey: OscPrefKey? = null
-    override val preferenceTitle = "Enable IPv6"
+    override val preferenceTitle = "Включить IPv6"
 }
 
 internal class RouteDoAddDefaultRoutePreference(context: Context, attrs: AttributeSet) : ModifiedCheckBoxPreference(context, attrs) {
     override val oscPrefKey = OscPrefKey.ROUTE_DO_ADD_DEFAULT_ROUTE
     override val parentKey: OscPrefKey? = null
-    override val preferenceTitle = "Add Default Route"
+    override val preferenceTitle = "Добавить маршрут по умолчанию"
 }
 
 internal class RouteDoRoutePrivateAddresses(context: Context, attrs: AttributeSet) : ModifiedCheckBoxPreference(context, attrs) {
     override val oscPrefKey = OscPrefKey.ROUTE_DO_ROUTE_PRIVATE_ADDRESSES
     override val parentKey: OscPrefKey? = null
-    override val preferenceTitle = "Route Private/Unique-Local Addresses"
+    override val preferenceTitle = "Маршрутизировать частные / локальные адреса"
 }
